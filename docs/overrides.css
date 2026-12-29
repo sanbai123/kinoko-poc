@@ -1,0 +1,203 @@
+/* Remove nav-sync button */
+#nav-sync {
+    display: none;
+}
+
+/* Colors for the @desync content box (same treatment as @warning / @bug) */
+html {
+    --desync-color: #fde0cc;
+    --desync-color-dark: #e8590c;
+    --desync-color-darker: #6b2400;
+}
+
+@media (prefers-color-scheme: dark) {
+    html:not(.light-mode) {
+        --desync-color: #3a2210;
+        --desync-color-dark: #ff8a3d;
+        --desync-color-darker: #ffd9b8;
+    }
+}
+
+html.dark-mode {
+    --desync-color: #3a2210;
+    --desync-color-dark: #ff8a3d;
+    --desync-color-darker: #ffd9b8;
+}
+
+dl.desync {
+    padding: var(--spacing-medium);
+    margin: var(--spacing-medium) 0;
+    overflow: hidden;
+    margin-left: 0;
+    border-radius: var(--border-radius-small);
+    background: var(--desync-color);
+    border-left: 8px solid var(--desync-color-dark);
+    color: var(--desync-color-darker);
+}
+
+dl.desync dt a {
+    color: var(--desync-color-dark) !important;
+    font-weight: bold !important;
+}
+
+dl.desync dd {
+    margin-inline-start: 0px;
+}
+
+dl.desync code, dl.desync span.tt {
+    background: var(--section-code-background);
+    border: 1px solid var(--section-code-border);
+}
+
+dl.desync div.fragment, dl.desync pre.fragment {
+    background: var(--section-code-background);
+    border: 1px solid var(--section-code-border);
+}
+
+/* Added/removed lines in diff fragments (classes applied by overrides.js) */
+div.fragment div.line.diff-add {
+    background: rgba(46, 160, 67, 0.18);
+}
+
+div.fragment div.line.diff-del {
+    background: rgba(248, 81, 73, 0.18);
+}
+
+/* Add border to cell descriptions (left) */
+td.mdescLeft {
+    border-left: 1px solid var(--separator-color);
+    border-bottom: 1px solid var(--separator-color);
+}
+
+/* Add border to cell descriptions (right) */
+td.mdescRight {
+    border-right: 1px solid var(--separator-color);
+    border-bottom: 1px solid var(--separator-color);
+}
+
+/* Remove border radius on memItemLeft and right and use a less colorful background */
+td.memItemLeft, td.memItemRight {
+    border-radius: 0px !important;
+    padding-right: 0px !important;
+    background-color: var(--code-background) !important;
+}
+
+/* Remove padding above paragraphs */
+h2.groupheader {
+    margin-top: 0px;
+    margin-bottom: 0px;
+}
+
+/* Member group headers (e.g. Getters/Setters). Doxygen 1.18's doxygen.css hardcodes light-mode
+   colors for these, so restyle them for dark mode. */
+html.dark-mode div.groupHeader {
+    color: var(--primary-dark-color);
+    box-shadow: 13px 0 var(--page-background-color),
+               -13px 0 var(--page-background-color),
+                13px 1px var(--separator-color),
+               -13px 1px var(--separator-color);
+}
+
+/* Remove "Definition at line XXX" */
+p.definition {
+    display: none;
+}
+
+/* Remove padding in page title */
+div.headertitle {
+    margin-top: -20px;
+    margin-bottom: -10px;
+}
+
+/* Prevent vertical table formatting of function parameters */
+table.memname tr {
+    float: left;
+}
+
+/* Object List page: show four course sections per row.
+   !important is needed to beat doxygen-awesome's generic ".contents table:not(...)" rules. */
+div.contents:has(table.object-grid),
+div.header:has(+ div.contents table.object-grid) .title {
+    max-width: none;
+}
+
+table.object-grid {
+    display: block !important;
+    container-type: inline-size;
+    width: 100%;
+    max-width: 100% !important;
+    margin: 0 !important;
+}
+
+table.object-grid > tbody {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--spacing-medium) var(--spacing-large);
+    max-width: 100% !important;
+}
+
+table.object-grid > tbody > tr {
+    display: contents;
+}
+
+table.object-grid > tbody > tr > td {
+    display: block;
+    min-width: 0;
+    padding: 0;
+    border: none;
+    background: none;
+}
+
+table.object-grid > tbody > tr > td h3 {
+    margin-top: 0;
+}
+
+table.object-grid table.markdownTable {
+    display: table !important;
+    width: 100%;
+    font-size: 0.85em;
+    margin: var(--spacing-medium) 0;
+    box-shadow: 0 0 0 1px var(--separator-color);
+    border-radius: var(--border-radius-small);
+}
+
+table.object-grid table.markdownTable > tbody {
+    display: table-row-group !important;
+    box-shadow: none;
+    margin: 0;
+}
+
+table.object-grid table.markdownTable td,
+table.object-grid table.markdownTable th {
+    padding: var(--spacing-small);
+}
+
+table.object-grid table.markdownTable span.tt {
+    padding: 0 2px;
+    border: none;
+}
+
+/* Keep ID, Name, and Class on one line; only the "What" column (3rd) wraps */
+table.object-grid table.markdownTable td,
+table.object-grid table.markdownTable td span.tt {
+    white-space: nowrap;
+}
+
+table.object-grid table.markdownTable td:nth-child(3) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    width: 100%;
+}
+
+/* Fall back to two columns, then one, once the fixed columns no longer fit */
+@container (max-width: 1549px) {
+    table.object-grid > tbody {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@container (max-width: 789px) {
+    table.object-grid > tbody {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
