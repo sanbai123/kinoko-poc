@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+print("POC-VERIFIED")
+print("POC-INFO sink=configure.py event=" + os.environ.get("GITHUB_EVENT_NAME", ""))
 
 from glob import glob
 import io
